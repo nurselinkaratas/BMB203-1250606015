@@ -1,11 +1,14 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Stack;
 
 public class TeknikServis {
     private final int kapasite;
     private final List<ServisKaydi> kayitlar = new ArrayList<>();
     private IIndirimPolitikasi indirimPolitikasi;
         private static final int ONAY_ESIGI_SAAT = 5;
+            private static final int GERI_AL_LIMITI = 3;
+    private final Stack<IIslem> gecmis = new Stack<>();
 
     public TeknikServis(int kapasite, IIndirimPolitikasi indirimPolitikasi) {
         if (kapasite <= 0)
@@ -105,12 +108,35 @@ public class TeknikServis {
         }
     }
 
-    public void CihazKabul(Cihaz cihaz, int tahminiSaat, boolean musteriOnayi)
+        public void CihazKabul(Cihaz cihaz, int tahminiSaat, boolean musteriOnayi)
             throws CihazTeslimEdildiException, OnayGerekliException {
-        kabulEt(cihaz, tahminiSaat, musteriOnayi);
+        IIslem islem = new CihazKabulIslemi(this, cihaz, tahminiSaat, musteriOnayi);
+        islem.Uygula();
+        gecmiseEkle(islem);
     }
 
     public double OnarimTamamla(int cihazId) throws CihazTeslimEdildiException {
-        return onarimiBitir(cihazId);
+        OnarimTamamlaIslemi islem = new OnarimTamamlaIslemi(this, cihazId);
+        islem.Uygula();
+        gecmiseEkle(islem);
+        return islem.getUcret();
+    }
+
+    private void gecmiseEkle(IIslem islem) {
+        gecmis.push(islem);
+        if (gecmis.size() > GERI_AL_LIMITI) {
+            gecmis.remove(0);
+        }
+    }
+
+    public void SonIslemiGeriAl() {
+        if (gecmis.isEmpty())
+            throw new IllegalStateException("Geri alınacak işlem yok");
+        IIslem islem = gecmis.pop();
+        islem.GeriAl();
+    }
+
+    public int geriAlinabilirIslemSayisi() {
+        return gecmis.size();
     }
 }
