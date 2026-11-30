@@ -24,6 +24,10 @@ public class ServisKaydi {
         this.servisUcreti = ucret;
         this.teslimEdildi = true;
     }
+        public void teslimiGeriAl() {
+        this.servisUcreti = 0;
+        this.teslimEdildi = false;
+    }
 
     @Override
     public String toString() {
