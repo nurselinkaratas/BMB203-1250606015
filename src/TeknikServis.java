@@ -46,7 +46,7 @@ public class TeknikServis {
         return null;
     }
 
-    public void CihazKabul(Cihaz cihaz, int tahminiSaat, boolean musteriOnayi)
+    void kabulEt(Cihaz cihaz, int tahminiSaat, boolean musteriOnayi)
             throws CihazTeslimEdildiException, OnayGerekliException {
         if (cihaz == null)
             throw new IllegalArgumentException("Cihaz boş olamaz");
@@ -70,7 +70,7 @@ public class TeknikServis {
 
         kayitlar.add(new ServisKaydi(cihaz, tahminiSaat));
     }
-        public double OnarimTamamla(int cihazId) throws CihazTeslimEdildiException {
+        double onarimiBitir(int cihazId) throws CihazTeslimEdildiException {
         ServisKaydi kayit = kayitBul(cihazId);
         if (kayit == null)
             throw new IllegalArgumentException("Serviste böyle bir cihaz yok. Cihaz id: " + cihazId);
@@ -90,5 +90,27 @@ public class TeknikServis {
             toplam += kayit.getServisUcreti();
         }
         return toplam;
+    }
+        void kayitCikar(int cihazId) {
+        ServisKaydi kayit = kayitBul(cihazId);
+        if (kayit != null) {
+            kayitlar.remove(kayit);
+        }
+    }
+
+    void onarimiGeriAl(int cihazId) {
+        ServisKaydi kayit = kayitBul(cihazId);
+        if (kayit != null) {
+            kayit.teslimiGeriAl();
+        }
+    }
+
+    public void CihazKabul(Cihaz cihaz, int tahminiSaat, boolean musteriOnayi)
+            throws CihazTeslimEdildiException, OnayGerekliException {
+        kabulEt(cihaz, tahminiSaat, musteriOnayi);
+    }
+
+    public double OnarimTamamla(int cihazId) throws CihazTeslimEdildiException {
+        return onarimiBitir(cihazId);
     }
 }
