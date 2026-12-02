@@ -139,4 +139,11 @@ public class TeknikServis {
     public int geriAlinabilirIslemSayisi() {
         return gecmis.size();
     }
+        public double UcretHesapla(Cihaz cihaz, int saat) {
+        if (cihaz == null)
+            throw new IllegalArgumentException("Cihaz boş olamaz");
+        if (saat <= 0)
+            throw new IllegalArgumentException("Saat 0'dan büyük olmalı: " + saat);
+        return indirimPolitikasi.Uygula(cihaz.Hesapla(saat));
+    }
 }
