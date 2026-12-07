@@ -1,0 +1,35 @@
+public class Main {
+
+    public static void main(String[] args) {
+        System.out.println("=== 1. Servis oluşturuluyor ===");
+        TeknikServis servis = new TeknikServis(60, new YuzdeIndirim());
+        System.out.println("Kapasite: " + servis.getKapasite()
+                + ", strateji: " + servis.getIndirimPolitikasi());
+
+        System.out.println();
+        System.out.println("=== 2. Cihaz kabulü ===");
+        Telefon telefon1 = new Telefon("TEL-001", "Samsung", 6.1);
+        Telefon telefon2 = new Telefon("TEL-002", "Apple", 7);
+        Laptop laptop1 = new Laptop("LAP-001", "Lenovo", 16);
+        Laptop laptop2 = new Laptop("LAP-002", "Asus", 32);
+        BeyazEsya camasir = new BeyazEsya("BEY-001", "Arçelik", 3);
+        BeyazEsya buzdolabi = new BeyazEsya("BEY-002", "Bosch", 5);
+
+        cihazKabulEt(servis, telefon1, 3, false);
+        cihazKabulEt(servis, telefon2, 9, true);
+        cihazKabulEt(servis, laptop1, 4, false);
+        cihazKabulEt(servis, laptop2, 6, true);
+        cihazKabulEt(servis, camasir, 2, false);
+        cihazKabulEt(servis, buzdolabi, 5, false);
+        System.out.println("Bekleyen cihaz sayısı: " + servis.bekleyenSayisi());
+    }
+
+    private static void cihazKabulEt(TeknikServis servis, Cihaz cihaz, int saat, boolean onay) {
+        try {
+            servis.CihazKabul(cihaz, saat, onay);
+            System.out.println("Kabul edildi: " + cihaz + " (" + saat + " saat)");
+        } catch (CihazTeslimEdildiException | OnayGerekliException e) {
+            System.out.println("Kabul edilemedi: " + e.getMessage());
+        }
+    }
+}
