@@ -22,6 +22,17 @@ public class Main {
         cihazKabulEt(servis, camasir, 2, false);
         cihazKabulEt(servis, buzdolabi, 5, false);
         System.out.println("Bekleyen cihaz sayısı: " + servis.bekleyenSayisi());
+        
+        System.out.println();
+        System.out.println("=== 3. Telefon (EkranInc = 7) için 9 saatlik hesap ===");
+        double normalUcret = telefon1.Hesapla(9);
+        double ekUcretliUcret = telefon2.Hesapla(9);
+        System.out.println("Ek ücret uygulandı mı (7 inç): " + telefon2.ekUcretVarMi());
+        System.out.printf("EkranInc 6,1 telefon, 9 saat: %.2f TL%n", normalUcret);
+        System.out.printf("EkranInc 7 telefon, 9 saat (ek ücretli): %.2f TL%n", ekUcretliUcret);
+        System.out.printf("Ek ücret: %.2f TL%n", ekUcretliUcret - normalUcret);
+        System.out.printf("İndirim sonrası (%s): %.2f TL%n",
+                servis.getIndirimPolitikasi(), servis.UcretHesapla(telefon2, 9));
     }
 
     private static void cihazKabulEt(TeknikServis servis, Cihaz cihaz, int saat, boolean onay) {
