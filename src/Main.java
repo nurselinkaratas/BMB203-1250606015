@@ -33,6 +33,20 @@ public class Main {
         System.out.printf("Ek ücret: %.2f TL%n", ekUcretliUcret - normalUcret);
         System.out.printf("İndirim sonrası (%s): %.2f TL%n",
                 servis.getIndirimPolitikasi(), servis.UcretHesapla(telefon2, 9));
+                
+        System.out.println();
+        System.out.println("=== 4. Kural ihlali denemesi ===");
+        try {
+            double ucret = servis.OnarimTamamla(telefon1.getId());
+            System.out.printf("Onarım tamamlandı ve teslim edildi: %s, ücret: %.2f TL%n", telefon1, ucret);
+            servis.CihazKabul(telefon1, 2, false);
+            System.out.println("Bu satır görünmemeli");
+        } catch (CihazTeslimEdildiException e) {
+            System.out.println("Kural ihlali yakalandı: " + e.getMessage());
+            System.out.println("İlgili cihaz id: " + e.getCihazId());
+        } catch (OnayGerekliException e) {
+            System.out.println("Onay gerekli: " + e.getMessage());
+        }
     }
 
     private static void cihazKabulEt(TeknikServis servis, Cihaz cihaz, int saat, boolean onay) {
