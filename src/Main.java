@@ -47,6 +47,16 @@ public class Main {
         } catch (OnayGerekliException e) {
             System.out.println("Onay gerekli: " + e.getMessage());
         }
+        
+        System.out.println();
+        System.out.println("=== 5. İstisna tetikleme, program devam ediyor ===");
+        try {
+            servis.OnarimTamamla(telefon1.getId());
+            System.out.println("Bu satır görünmemeli");
+        } catch (CihazTeslimEdildiException e) {
+            System.out.println("CihazTeslimEdildiException yakalandı: " + e.getMessage());
+        }
+        System.out.println("Program çökmeden devam ediyor. Bekleyen cihaz sayısı: " + servis.bekleyenSayisi());
     }
 
     private static void cihazKabulEt(TeknikServis servis, Cihaz cihaz, int saat, boolean onay) {
