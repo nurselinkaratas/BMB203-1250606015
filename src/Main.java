@@ -88,6 +88,23 @@ public class Main {
             System.out.println("  " + kayit);
         }
         System.out.printf("Toplam servis ücreti: %.2f TL%n", servis.toplamServisUcreti());
+        
+        System.out.println();
+        System.out.println("=== 8. Ek görevler ===");
+        System.out.println("-- Geri al (undo) --");
+        System.out.println("Geri alınabilir işlem sayısı: " + servis.geriAlinabilirIslemSayisi());
+        System.out.printf("Başlangıç: bekleyen=%d, toplam ücret=%.2f TL%n",
+                servis.bekleyenSayisi(), servis.toplamServisUcreti());
+        for (int i = 1; i <= 3; i++) {
+            servis.SonIslemiGeriAl();
+            System.out.printf("%d. geri alma sonrası: bekleyen=%d, toplam ücret=%.2f TL%n",
+                    i, servis.bekleyenSayisi(), servis.toplamServisUcreti());
+        }
+        try {
+            servis.SonIslemiGeriAl();
+        } catch (IllegalStateException e) {
+            System.out.println("4. geri alma reddedildi: " + e.getMessage());
+        }
     }
 
     private static void cihazKabulEt(TeknikServis servis, Cihaz cihaz, int saat, boolean onay) {
