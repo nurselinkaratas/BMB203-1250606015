@@ -105,6 +105,33 @@ public class Main {
         } catch (IllegalStateException e) {
             System.out.println("4. geri alma reddedildi: " + e.getMessage());
         }
+        
+        System.out.println();
+        System.out.println("-- Builder --");
+        Telefon builderTelefon = new TelefonBuilder()
+                .seriNo("TEL-003")
+                .marka("Xiaomi")
+                .ekranInc(6.5)
+                .Build();
+        System.out.println("Builder ile oluşturuldu: " + builderTelefon);
+
+        Telefon markasiz = new TelefonBuilder()
+                .seriNo("TEL-004")
+                .ekranInc(5.5)
+                .Build();
+        System.out.println("İsteğe bağlı alan (marka) verilmedi: " + markasiz);
+
+        try {
+            new TelefonBuilder().seriNo("TEL-005").Build();
+        } catch (IllegalStateException e) {
+            System.out.println("Eksik zorunlu alan yakalandı: " + e.getMessage());
+        }
+
+        try {
+            new TelefonBuilder().seriNo("TEL-006").ekranInc(9).Build();
+        } catch (IllegalArgumentException e) {
+            System.out.println("Geçersiz değer yakalandı: " + e.getMessage());
+        }
     }
 
     private static void cihazKabulEt(TeknikServis servis, Cihaz cihaz, int saat, boolean onay) {
