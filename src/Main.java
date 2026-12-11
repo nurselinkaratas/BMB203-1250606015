@@ -71,6 +71,23 @@ public class Main {
         System.out.printf("%-38s | %s%n",
                 String.format("%.2f TL", eskiSonuc),
                 String.format("%.2f TL", yeniSonuc));
+        
+        System.out.println();
+        System.out.println("=== 7. Onarımları tamamlama ve kayıt listesi ===");
+        try {
+            double ucret1 = servis.OnarimTamamla(laptop1.getId());
+            System.out.printf("Onarım tamamlandı: %s, ücret: %.2f TL%n", laptop1, ucret1);
+            double ucret2 = servis.OnarimTamamla(camasir.getId());
+            System.out.printf("Onarım tamamlandı: %s, ücret: %.2f TL%n", camasir, ucret2);
+        } catch (CihazTeslimEdildiException e) {
+            System.out.println("Beklenmeyen hata: " + e.getMessage());
+        }
+
+        System.out.println("Tüm kayıtlar:");
+        for (ServisKaydi kayit : servis.kayitlariListele()) {
+            System.out.println("  " + kayit);
+        }
+        System.out.printf("Toplam servis ücreti: %.2f TL%n", servis.toplamServisUcreti());
     }
 
     private static void cihazKabulEt(TeknikServis servis, Cihaz cihaz, int saat, boolean onay) {
