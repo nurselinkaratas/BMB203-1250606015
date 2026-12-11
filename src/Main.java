@@ -57,6 +57,20 @@ public class Main {
             System.out.println("CihazTeslimEdildiException yakalandı: " + e.getMessage());
         }
         System.out.println("Program çökmeden devam ediyor. Bekleyen cihaz sayısı: " + servis.bekleyenSayisi());
+        
+        System.out.println();
+        System.out.println("=== 6. Strateji değişimi: Laptop, 9 saat ===");
+        String eskiStrateji = servis.getIndirimPolitikasi().toString();
+        double eskiSonuc = servis.UcretHesapla(laptop1, 9);
+
+        servis.setIndirimPolitikasi(new EsikUstuIndirim());
+        String yeniStrateji = servis.getIndirimPolitikasi().toString();
+        double yeniSonuc = servis.UcretHesapla(laptop1, 9);
+
+        System.out.printf("%-38s | %s%n", eskiStrateji, yeniStrateji);
+        System.out.printf("%-38s | %s%n",
+                String.format("%.2f TL", eskiSonuc),
+                String.format("%.2f TL", yeniSonuc));
     }
 
     private static void cihazKabulEt(TeknikServis servis, Cihaz cihaz, int saat, boolean onay) {
