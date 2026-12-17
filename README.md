@@ -91,6 +91,27 @@ Builder ile oluşturuldu: Telefon{Cihaz{id=7, seriNo=TEL-003, marka=Xiaomi}, ekr
 Eksik zorunlu alan yakalandı: Zorunlu alan eksik: ekranInc
 Geçersiz değer yakalandı: Ekran inc 4-7 arasında olmalı: 9.0
 ```
+## Tasarım Soruları
+
+### 1. Neden abstract sınıf, neden interface kullandınız?
+
+`Cihaz` sınıfını abstract yaptım çünkü Telefon, Laptop ve BeyazEsya'nın hepsinde Id, SeriNo, Marka gibi ortak verileri ve setter doğrulamaları gibi ortak kodları var. Ayrıca `Cihaz` tek başına bir cihaz türü olmadığı için doğrudan örneklenmesi de istenmez. Hesapla(saat) metodunu da her cihazın hesabı ve katsayısı farklı olduğu için abstract yaptım.
+
+`IIndirimPolitikasi` ve `IIslem` interface'tir, çünkü bunlarda paylaşılan bir durum yoktur, sadece bir davranış sözleşmesi vardır. Farklı sınıflar aynı sözleşmeyi kendi yöntemiyle uygular.`TeknikServis` sınıfı da arka planda hangi indirimin kullanıldığını bilmeden sadece Uygula() çağırır. Bu sayede kodu değiştirmeden farklı indirimleri constructor ile verip kullanabiliyorum.
+
+ ### 2. Sınıf değişmezlerini hangi noktalarda korudunuz?
+
+ - Tüm alanları private tuttum ve erişimi getter/setter üzerinden sağladım. Boş seri no, geçersiz ekran boyutu, RAM veya enerji sınıfı gibi kontrolleri doğrudan setter içine yazdım. Constructor da bu setter'ları çağırdığı için nesne ilk oluşturulurken bile hatalı veri girilmesini önledim.
+ - `Cihaz.id` alanını final yaptım ve static bir sayaçla her cihaza tekil bir id verdim, sonradan değiştirilemiyor.
+ - `TeknikServis` içindeki kayıt listesini 
+dışarıya doğrudan açmadım. `kayitlariListele()` metodu sadece okunabilen bir kopyasını döndürüyor. Listeye ekleme ya da silme işlemleri sadece servisin kendi metotları üzerinden yapılıyor.
+- `CihazKabul` kısmında üç kuralı kontrol ettim. Teslim edilmiş cihaza tekrar işlem eklenmesine izin vermedim(`CihazTeslimEdildiException`), bekleyen cihaz sayısı kapasiteyi geçemiyor ve tahmini süre 5 saati aşarsa müşteri onayı olmadan devam etmiyor(`OnayGerekliException`).
+- `ServisKaydi` sınıfındaki teslim durumu dışarıdan rastgele değiştirilemiyor, sadece `teslimEt` ve `teslimiGeriAl` metotlarıyla güncelleniyor.
+- `TelefonBuilder.Build()` çağrıldığında zorunlu alanlardan biri eksikse hata fırlatarak eksik nesne oluşmasını önledim.
+
+### 3. Yeni bir alt tür eklemek için hangi dosyalara dokunmak gerekir?
+
+Yeni bir cihaz türü (örneğin Tablet) eklemek istersem sadece `Tablet.java` adında yeni bir dosya açmam yeterli oluyor. Bu sınıfı `Cihaz`'dan türetip kendi özel alanlarının kontrollerini ekliyorum ve `Hesapla` metodunu kendine göre override ediyorum. `Cihaz` ve `TeknikServis` değişmez, çünkü servis cihazlarla yalnızca `Cihaz` tipi üzerinden çalışır. Çalıştığını görmek için de `Main.java` içinde bir kullanım örneği ekliyorum.
 
 ## Notlar
 
