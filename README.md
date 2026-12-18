@@ -113,6 +113,15 @@ dışarıya doğrudan açmadım. `kayitlariListele()` metodu sadece okunabilen b
 
 Yeni bir cihaz türü (örneğin Tablet) eklemek istersem sadece `Tablet.java` adında yeni bir dosya açmam yeterli oluyor. Bu sınıfı `Cihaz`'dan türetip kendi özel alanlarının kontrollerini ekliyorum ve `Hesapla` metodunu kendine göre override ediyorum. `Cihaz` ve `TeknikServis` değişmez, çünkü servis cihazlarla yalnızca `Cihaz` tipi üzerinden çalışır. Çalıştığını görmek için de `Main.java` içinde bir kullanım örneği ekliyorum.
 
+## Yapay Zeka Kullanım Beyanı
+
+- **Kullanılan araç:** Claude (Anthropic)
+- **Kullanım amacı:** Java'yı ilk kez kullandığım için, ödevin gereksinimlerini adım adım anlamak, Java'daki sözdizimi farklarını öğrenmek ve ödevin kurallara uygun olduğundan emin olmak için kullandım.
+- **Neler için kullandım:** 
+  - Ödevin yapısını planlamak ve günlere bölmek için yardım aldım.
+  - Sınıflar, istisnalar ve desen mantığını kontrol etmek için yardım aldım.
+  - UML diyagramını Mermaid ile hazırlarken yardım aldım.
+  
 ## Notlar
 
 - Telefon için EkranInc geçerli aralığı 4-7 olarak verildiği için "EkranInc > 7" koşulu hiçbir zaman sağlanamaz. Main senaryosu EkranInc = 7 için ek ücretin uygulanmasını beklediğinden, ek ücret EkranInc >= 7 için uygulanmıştır.
