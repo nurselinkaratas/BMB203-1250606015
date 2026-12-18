@@ -32,6 +32,8 @@ Derleme çıktıları `out/` klasörüne yazılır, `.gitignore` sayesinde depoy
 
 ## Main Senaryosu Konsol Çıktısı
 
+Ekran görüntüleri: [1](docs/konsol-cikti-1.png), [2](docs/konsol-cikti-2.png)
+
 ```text
 === 1. Servis oluşturuluyor ===
 Kapasite: 60, strateji: YuzdeIndirim(%20)
