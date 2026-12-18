@@ -20,11 +20,11 @@ public class ServisKaydi {
     public boolean isTeslimEdildi() { return teslimEdildi; }
     public double getServisUcreti() { return servisUcreti; }
 
-    public void teslimEt(double ucret) {
+    void teslimEt(double ucret) {
         this.servisUcreti = ucret;
         this.teslimEdildi = true;
     }
-        public void teslimiGeriAl() {
+    void teslimiGeriAl() {
         this.servisUcreti = 0;
         this.teslimEdildi = false;
     }
