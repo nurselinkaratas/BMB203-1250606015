@@ -128,3 +128,4 @@ Yeni bir cihaz türü (örneğin Tablet) eklemek istersem sadece `Tablet.java` a
 ## Notlar
 
 - Telefon için EkranInc geçerli aralığı 4-7 olarak verildiği için "EkranInc > 7" koşulu hiçbir zaman sağlanamaz. Main senaryosu EkranInc = 7 için ek ücretin uygulanmasını beklediğinden, ek ücret EkranInc >= 7 için uygulanmıştır.
+- `TelefonBuilder`'da `marka` isteğe bağlıdır (varsayılan "Bilinmiyor"), `seriNo` ve `ekranInc` zorunludur.
