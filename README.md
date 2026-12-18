@@ -4,6 +4,7 @@
 - Öğrenci: Nur Selin Karataş
 - Öğrenci no: 1250606015
 - Dil: Java
+- GitHub deposu: https://github.com/nurselinkaratas/BMB203-1250606015
 
 ## Nasıl derlenir ve çalıştırılır
 
