@@ -6,8 +6,8 @@ public class TeknikServis {
     private final int kapasite;
     private final List<ServisKaydi> kayitlar = new ArrayList<>();
     private IIndirimPolitikasi indirimPolitikasi;
-        private static final int ONAY_ESIGI_SAAT = 5;
-            private static final int GERI_AL_LIMITI = 3;
+    private static final int ONAY_ESIGI_SAAT = 5;
+    private static final int GERI_AL_LIMITI = 3;
     private final Stack<IIslem> gecmis = new Stack<>();
 
     public TeknikServis(int kapasite, IIndirimPolitikasi indirimPolitikasi) {
@@ -17,9 +17,13 @@ public class TeknikServis {
         setIndirimPolitikasi(indirimPolitikasi);
     }
 
-    public int getKapasite() { return kapasite; }
+    public int getKapasite() {
+        return kapasite;
+    }
 
-    public IIndirimPolitikasi getIndirimPolitikasi() { return indirimPolitikasi; }
+    public IIndirimPolitikasi getIndirimPolitikasi() {
+        return indirimPolitikasi;
+    }
 
     public void setIndirimPolitikasi(IIndirimPolitikasi indirimPolitikasi) {
         if (indirimPolitikasi == null)
@@ -40,7 +44,8 @@ public class TeknikServis {
     public List<ServisKaydi> kayitlariListele() {
         return List.copyOf(kayitlar);
     }
-        private ServisKaydi kayitBul(int cihazId) {
+
+    private ServisKaydi kayitBul(int cihazId) {
         for (ServisKaydi kayit : kayitlar) {
             if (kayit.getCihaz().getId() == cihazId) {
                 return kayit;
@@ -73,7 +78,8 @@ public class TeknikServis {
 
         kayitlar.add(new ServisKaydi(cihaz, tahminiSaat));
     }
-        double onarimiBitir(int cihazId) throws CihazTeslimEdildiException {
+
+    double onarimiBitir(int cihazId) throws CihazTeslimEdildiException {
         ServisKaydi kayit = kayitBul(cihazId);
         if (kayit == null)
             throw new IllegalArgumentException("Serviste böyle bir cihaz yok. Cihaz id: " + cihazId);
@@ -87,14 +93,16 @@ public class TeknikServis {
         kayit.teslimEt(ucret);
         return ucret;
     }
-        public double toplamServisUcreti() {
+
+    public double toplamServisUcreti() {
         double toplam = 0;
         for (ServisKaydi kayit : kayitlar) {
             toplam += kayit.getServisUcreti();
         }
         return toplam;
     }
-        void kayitCikar(int cihazId) {
+
+    void kayitCikar(int cihazId) {
         ServisKaydi kayit = kayitBul(cihazId);
         if (kayit != null) {
             kayitlar.remove(kayit);
@@ -108,7 +116,7 @@ public class TeknikServis {
         }
     }
 
-        public void CihazKabul(Cihaz cihaz, int tahminiSaat, boolean musteriOnayi)
+    public void CihazKabul(Cihaz cihaz, int tahminiSaat, boolean musteriOnayi)
             throws CihazTeslimEdildiException, OnayGerekliException {
         IIslem islem = new CihazKabulIslemi(this, cihaz, tahminiSaat, musteriOnayi);
         islem.Uygula();
@@ -139,7 +147,8 @@ public class TeknikServis {
     public int geriAlinabilirIslemSayisi() {
         return gecmis.size();
     }
-        public double UcretHesapla(Cihaz cihaz, int saat) {
+
+    public double UcretHesapla(Cihaz cihaz, int saat) {
         if (cihaz == null)
             throw new IllegalArgumentException("Cihaz boş olamaz");
         if (saat <= 0)

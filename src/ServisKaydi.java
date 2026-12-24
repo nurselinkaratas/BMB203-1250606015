@@ -15,15 +15,27 @@ public class ServisKaydi {
         this.servisUcreti = 0;
     }
 
-    public Cihaz getCihaz() { return cihaz; }
-    public int getTahminiSaat() { return tahminiSaat; }
-    public boolean isTeslimEdildi() { return teslimEdildi; }
-    public double getServisUcreti() { return servisUcreti; }
+    public Cihaz getCihaz() {
+        return cihaz;
+    }
+
+    public int getTahminiSaat() {
+        return tahminiSaat;
+    }
+
+    public boolean isTeslimEdildi() {
+        return teslimEdildi;
+    }
+
+    public double getServisUcreti() {
+        return servisUcreti;
+    }
 
     void teslimEt(double ucret) {
         this.servisUcreti = ucret;
         this.teslimEdildi = true;
     }
+
     void teslimiGeriAl() {
         this.servisUcreti = 0;
         this.teslimEdildi = false;
